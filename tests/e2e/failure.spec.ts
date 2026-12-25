@@ -2,6 +2,9 @@
 // the data service goes down (backoff and reload), the GPU context is lost (list view, then back).
 import { expect, test } from "@playwright/test";
 import { band, ready, state } from "./helpers.ts";
+// Chrome on the Linux CI runner sometimes crashes the tab ("This page couldn't load") right after a WebGL context is
+// lost on purpose; the app's own handler only flips a flag. On CI these tests get two retries and must still pass.
+test.describe.configure({ retries: process.env.CI ? 2 : 0 });
 
 test("AIS outage widens the pulse band and lowers confidence; restoring narrows it", async ({ page }) => {
   await ready(page, "/?enter=1&region=east-asia");
