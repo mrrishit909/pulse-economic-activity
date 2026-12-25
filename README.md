@@ -130,6 +130,8 @@ flowchart LR
 | API tests (11, each body validated against the published OpenAPI 3.1) | Cursor pagination; flows equal the pipeline aggregates; the 30-day free tier; PostGIS proximity; Ningbo z > 10; pulse contributions add up through the API; commodity routes, playback, nowcasts hidden past the tier; authz matrix (anonymous / viewer / operator); idempotency replay and 409; RLS with no tenant and cross-tenant insert; private ingestion visible only to its tenant; audit chain; 503 outage; trace context; metrics; 429. |
 | Playwright (9) | The section 17 walk with deep-link restore; reduced motion; keyboard only; AIS outage (band ×1.2 and back); data-service outage with backoff and recovery; GPU context loss and recovery; map/chart sync; 10× stress; visual baselines of three motion states. |
 
+The visual baselines are macOS renders, so `tests/e2e/visual.spec.ts` runs on macOS only and skips on Linux CI, where other system fonts and software WebGL change a few percent of the pixels.
+
 ## Performance and observability
 
 - **Real GPU** (headless Chrome with Metal on Apple silicon): **60 FPS, p95 frame 18.4 ms** with 48,292 points drawn in 6 draw
